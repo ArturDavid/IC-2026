@@ -1,0 +1,27 @@
+{
+  "centralizado": {
+    "name": "Centralização",
+    "description": "Se o desenho está posicionado no centro da folha. Texto de exemplo: ajuste ao critério usado na anotação.",
+    "values": { "sim": "Centralizado", "nao": "Não centralizado" }
+  },
+  "ocupacao_folha": {
+    "name": "Ocupação da folha",
+    "description": "Quanto do espaço da folha o desenho utiliza. Texto de exemplo: ajuste ao critério usado na anotação.",
+    "values": { "baixo": "Baixa", "medio": "Média", "alto": "Alta" }
+  },
+  "concentracao": {
+    "name": "Concentração do desenho",
+    "description": "Se os elementos ficam agrupados numa região ou espalhados pela folha. Texto de exemplo: ajuste ao critério usado na anotação.",
+    "values": { "concentrado": "Concentrado", "disperso": "Disperso" }
+  },
+  "repeticao": {
+    "name": "Repetição de padrão/objetos",
+    "description": "Se há elementos ou padrões que se repetem no desenho. Texto de exemplo: ajuste ao critério usado na anotação.",
+    "values": { "sim": "Há repetição", "nao": "Sem repetição" }
+  },
+  "sobreposicao": {
+    "name": "Sobreposição",
+    "description": "Se elementos do desenho se sobrepõem. Texto de exemplo: ajuste ao critério usado na anotação.",
+    "values": { "sim": "Há sobreposição", "nao": "Sem sobreposição" }
+  }
+}

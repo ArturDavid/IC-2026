@@ -1,0 +1,35 @@
+envVarGroups:
+  - name: neurosketch-model-auth
+    envVars:
+      - key: MODEL_TOKEN
+        generateValue: true
+
+services:
+  - type: web
+    name: neurosketch-model
+    runtime: python
+    region: ohio
+    plan: free
+    buildCommand: pip install -r model-service/requirements.txt
+    startCommand: uvicorn --app-dir model-service app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - fromGroup: neurosketch-model-auth
+
+  - type: web
+    name: neurosketch
+    runtime: node
+    region: ohio
+    plan: free
+    buildCommand: npm ci --prefix server --omit=dev && npm ci --prefix web && npm run build --prefix web
+    startCommand: npm --prefix server start
+    healthCheckPath: /api/health
+    envVars:
+      - key: DETECTOR
+        value: http
+      - key: MODEL_URL
+        fromService:
+          type: web
+          name: neurosketch-model
+          property: hostport
+      - fromGroup: neurosketch-model-auth

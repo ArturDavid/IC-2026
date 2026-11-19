@@ -1,0 +1,109 @@
+{
+  "trained_on": 1003,
+  "cv_folds": 5,
+  "attributes": {
+    "centralizado": {
+      "model": "logreg",
+      "classes": [
+        "nao",
+        "sim"
+      ],
+      "support": {
+        "nao": 760,
+        "sim": 243
+      },
+      "macro_f1": 0.658,
+      "balanced_accuracy": 0.69,
+      "accuracy": 0.713,
+      "recall_per_class": {
+        "nao": 0.734,
+        "sim": 0.646
+      },
+      "baseline_macro_f1": 0.431,
+      "baseline_accuracy": 0.758
+    },
+    "repeticao": {
+      "model": "rf",
+      "classes": [
+        "nao",
+        "sim"
+      ],
+      "support": {
+        "nao": 99,
+        "sim": 904
+      },
+      "macro_f1": 0.699,
+      "balanced_accuracy": 0.657,
+      "accuracy": 0.917,
+      "recall_per_class": {
+        "nao": 0.333,
+        "sim": 0.981
+      },
+      "baseline_macro_f1": 0.474,
+      "baseline_accuracy": 0.901
+    },
+    "ocupacao_folha": {
+      "model": "rf",
+      "classes": [
+        "alto",
+        "baixo",
+        "medio"
+      ],
+      "support": {
+        "alto": 143,
+        "baixo": 267,
+        "medio": 593
+      },
+      "macro_f1": 0.796,
+      "balanced_accuracy": 0.778,
+      "accuracy": 0.831,
+      "recall_per_class": {
+        "alto": 0.65,
+        "baixo": 0.79,
+        "medio": 0.892
+      },
+      "baseline_macro_f1": 0.248,
+      "baseline_accuracy": 0.591
+    },
+    "concentracao": {
+      "model": "hgb",
+      "classes": [
+        "concentrado",
+        "disperso"
+      ],
+      "support": {
+        "concentrado": 194,
+        "disperso": 809
+      },
+      "macro_f1": 0.643,
+      "balanced_accuracy": 0.643,
+      "accuracy": 0.776,
+      "recall_per_class": {
+        "concentrado": 0.428,
+        "disperso": 0.859
+      },
+      "baseline_macro_f1": 0.446,
+      "baseline_accuracy": 0.807
+    },
+    "sobreposicao": {
+      "model": "hgb",
+      "classes": [
+        "nao",
+        "sim"
+      ],
+      "support": {
+        "nao": 877,
+        "sim": 126
+      },
+      "macro_f1": 0.559,
+      "balanced_accuracy": 0.558,
+      "accuracy": 0.81,
+      "recall_per_class": {
+        "nao": 0.894,
+        "sim": 0.222
+      },
+      "baseline_macro_f1": 0.466,
+      "baseline_accuracy": 0.874
+    }
+  }
+}

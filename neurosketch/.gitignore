@@ -1,0 +1,46 @@
+# Environment files and local secrets
+.env
+.env.*
+!.env.example
+.envrc
+.netrc
+.npmrc
+.pypirc
+secrets/
+credentials/
+credentials*.json
+service-account*.json
+id_rsa
+id_ed25519
+*.pem
+*.key
+*.p12
+*.pfx
+*.token
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node and build output
+node_modules/
+dist/
+.vite/
+coverage/
+
+# Local annotations, exports, and source images
+dataset/labels.csv
+dataset/annotations.xml
+dataset/images/
+dataset/raw/
+dataset/models/features_cache.npz
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
