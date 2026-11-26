@@ -9,22 +9,51 @@ model-service/  Python + FastAPI (extrai medidas da imagem e classifica)
 dataset/        labels.csv, prepare.py e o modelo treinado em models/
 ```
 
-## Rodar
+## Rodar localmente no Windows
 
-```bash
-# 1) serviço do modelo (Python 3.10+)
-cd model-service && pip install -r requirements.txt
-uvicorn app:app --port 8000
+Instale Python 3.10 ou mais recente e Node.js. Abra três terminais PowerShell na pasta `neurosketch`, onde ficam `model-service`, `server` e `web`. Mantenha os terminais abertos enquanto usar a aplicação.
 
-# 2) API
-cd server && npm install
-MODEL_URL=http://localhost:8000 npm start     # sem MODEL_URL, roda em modo demo
+**Terminal 1 — serviço do modelo:**
 
-# 3) interface
-cd web && npm install && npm run dev          # http://localhost:5173
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r model-service\requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn --app-dir model-service app:app --host 127.0.0.1 --port 8000
 ```
 
-O indicador no topo mostra "Modelo ativo", "Modo demo" ou "Modelo offline".
+**Terminal 2 — API:**
+
+```powershell
+Set-Location .\server
+npm ci
+$env:DETECTOR = "http"
+$env:MODEL_URL = "http://localhost:8000"
+npm start
+```
+
+**Terminal 3 — interface web:**
+
+```powershell
+Set-Location .\web
+npm ci
+npm run dev
+```
+
+Abra o endereço mostrado pelo Vite, normalmente `http://localhost:5173`. A interface encaminha as chamadas da API pela porta `3001`; o serviço do modelo usa a porta `8000`.
+
+Para conferir a inicialização, em outro PowerShell execute `Invoke-RestMethod http://localhost:8000/health` e `Invoke-RestMethod http://localhost:3001/api/health`. O serviço Python deve informar `model_loaded: True` e a API deve informar `ready: True`.
+
+**Somente para experimentar a interface:** não é necessário iniciar o serviço Python. No terminal da API, use o modo de demonstração:
+
+```powershell
+Set-Location .\server
+npm ci
+$env:DETECTOR = "mock"
+Remove-Item Env:MODEL_URL -ErrorAction SilentlyContinue
+npm start
+```
+
+O modo de demonstração retorna resultados simulados, não análises do modelo. O indicador no topo mostra "Modelo ativo", "Modo demo" ou "Modelo offline".
 
 ## Hospedar no Render
 
