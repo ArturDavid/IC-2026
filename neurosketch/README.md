@@ -55,6 +55,12 @@ npm start
 
 O modo de demonstração retorna resultados simulados, não análises do modelo. O indicador no topo mostra "Modelo ativo", "Modo demo" ou "Modelo offline".
 
+## Cadastro e login
+
+Ao abrir a interface, crie uma conta com nome, e-mail e senha de pelo menos 8 caracteres. Depois, use o mesmo e-mail e senha para entrar. A sessão fica em um cookie protegido e é encerrada pelo botão **Sair**.
+
+As contas são salvas localmente em `server/data/users.json`; as senhas são armazenadas com hash e não em texto aberto. Esse arquivo é ignorado pelo Git. As sessões ficam na memória do servidor e terminam quando a API reinicia. Antes de publicar ou usar múltiplas instâncias, substitua o armazenamento de contas e sessões por um banco de dados persistente e compartilhado.
+
 ## Hospedar no Render
 
 O arquivo `render.yaml` configura a interface e a API como um serviço e o modelo como outro. O token entre eles é gerado pelo Render; a interface não o recebe.

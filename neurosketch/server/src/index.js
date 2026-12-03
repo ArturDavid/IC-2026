@@ -6,6 +6,7 @@ import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getDetector } from './detectors/index.js';
+import authRouter, { requireAuth } from './auth.js';
 
 const require = createRequire(import.meta.url);
 const catalog = require('./catalog.json');
@@ -21,6 +22,8 @@ const upload = multer({
 });
 
 app.use(cors());
+app.use(express.json({ limit: '16kb' }));
+app.use('/api/auth', authRouter);
 
 const detector = getDetector();
 
@@ -54,7 +57,7 @@ function enrich(raw) {
     });
 }
 
-app.post('/api/analyze', upload.single('image'), async (req, res) => {
+app.post('/api/analyze', requireAuth, upload.single('image'), async (req, res) => {
   if (!req.file) return res.status(400).json({ error: 'Nenhuma imagem enviada.' });
   const t0 = Date.now();
   try {

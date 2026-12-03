@@ -1,8 +1,23 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { analyzeImage, getHealth } from './api.js';
+import { analyzeImage, getCurrentUser, getHealth, logout } from './api.js';
 import CaptureZone from './components/CaptureZone.jsx';
 import ImagePreview from './components/ImagePreview.jsx';
 import ResultsPanel from './components/ResultsPanel.jsx';
+import AuthPanel from './components/AuthPanel.jsx';
+
+function Brand() {
+  return (
+    <div className="brand">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+        <path d="M4 20 C9 4, 15 24, 24 8" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" />
+        <circle cx="4" cy="20" r="2.6" fill="var(--accent-2)" />
+        <circle cx="14" cy="14" r="2.6" fill="var(--ink)" stroke="var(--accent)" strokeWidth="1.5" />
+        <circle cx="24" cy="8" r="2.6" fill="var(--accent-2)" />
+      </svg>
+      <span>NeuroSketch</span>
+    </div>
+  );
+}
 
 function pillOf(h) {
   if (h == null) return ['…', ''];
@@ -13,6 +28,10 @@ function pillOf(h) {
 }
 
 export default function App() {
+  const [user, setUser] = useState(null);
+  const [authLoading, setAuthLoading] = useState(true);
+  const [authError, setAuthError] = useState('');
+  const [logoutError, setLogoutError] = useState('');
   const [preview, setPreview] = useState(null);
   const [status, setStatus] = useState('idle'); // idle | loading | done | error
   const [result, setResult] = useState(null);
@@ -21,6 +40,10 @@ export default function App() {
   const urlRef = useRef(null);
 
   useEffect(() => {
+    getCurrentUser()
+      .then(setUser)
+      .catch((e) => setAuthError(e.message))
+      .finally(() => setAuthLoading(false));
     getHealth().then(setHealth).catch(() => setHealth({ ok: false }));
   }, []);
 
@@ -41,6 +64,8 @@ export default function App() {
   }, []);
 
   const reset = () => {
+    if (urlRef.current) URL.revokeObjectURL(urlRef.current);
+    urlRef.current = null;
     setPreview(null);
     setResult(null);
     setStatus('idle');
@@ -49,21 +74,47 @@ export default function App() {
 
   const [pillText, pillClass] = pillOf(health);
 
+  const handleLogout = async () => {
+    setLogoutError('');
+    try {
+      await logout();
+      reset();
+      setUser(null);
+    } catch (e) {
+      setLogoutError(e.message);
+    }
+  };
+
+  if (authLoading) {
+    return (
+      <div className="app auth-page">
+        <header className="topbar"><Brand /></header>
+        <p className="auth-loading">Verificando sua sessão…</p>
+      </div>
+    );
+  }
+
+  if (!user) {
+    return (
+      <div className="app auth-page">
+        <header className="topbar"><Brand /></header>
+        <AuthPanel initialError={authError} onAuthenticated={setUser} />
+      </div>
+    );
+  }
+
   return (
     <div className="app">
       <header className="topbar">
-        <div className="brand">
-          <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
-            <path d="M4 20 C9 4, 15 24, 24 8" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" />
-            <circle cx="4" cy="20" r="2.6" fill="var(--accent-2)" />
-            <circle cx="14" cy="14" r="2.6" fill="var(--ink)" stroke="var(--accent)" strokeWidth="1.5" />
-            <circle cx="24" cy="8" r="2.6" fill="var(--accent-2)" />
-          </svg>
-          <span>NeuroSketch</span>
-        </div>
-        <span className={`pill ${pillClass}`}>{pillText}</span>
+        <Brand />
+        <nav className="nav">
+          <span className={`pill ${pillClass}`}>{pillText}</span>
+          <span className="nav-user">{user.name}</span>
+          <button type="button" className="nav-logout" onClick={handleLogout}>Sair</button>
+        </nav>
       </header>
 
+      {logoutError && <p className="auth-error logout-error" role="alert">{logoutError}</p>}
       <main className="layout">
         <section className="stage">
           {!preview ? (

@@ -30,6 +30,7 @@ __pycache__/
 # Node and build output
 node_modules/
 dist/
+server/data/
 .vite/
 coverage/
 
